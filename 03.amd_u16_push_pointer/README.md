@@ -9,6 +9,25 @@ stored values. `spirv-val` and the validation layer are clean.
 .builds\default\amd_u16_push_pointer.exe --variant bad
 ```
 
+## Shader source and compile commands
+
+One source file, [amd_u16_push_pointer.slang](amd_u16_push_pointer.slang), in Slang because DXC
+has no pointer types. No define gives `bad`; `-DU64` and `-DU32` give the other two variants.
+
+slangc 2026.13.1 and spirv-val from Vulkan SDK 1.4.357.0. Run from this folder:
+
+```
+slangc amd_u16_push_pointer.slang -target spirv -profile sm_6_6+spirv_1_6 -fvk-use-entrypoint-name -fvk-use-scalar-layout -g0 -O1 -o amd_u16_push_pointer.bad.spv
+slangc amd_u16_push_pointer.slang -target spirv -profile sm_6_6+spirv_1_6 -fvk-use-entrypoint-name -fvk-use-scalar-layout -g0 -O1 -DU64 -o amd_u16_push_pointer.u64.spv
+slangc amd_u16_push_pointer.slang -target spirv -profile sm_6_6+spirv_1_6 -fvk-use-entrypoint-name -fvk-use-scalar-layout -g0 -O1 -DU32 -o amd_u16_push_pointer.u32.spv
+spirv-val --target-env vulkan1.3 --scalar-block-layout amd_u16_push_pointer.bad.spv
+```
+
+The output is byte-identical to the checked-in modules in [spirv/](spirv), so you can also use
+those without any shader compiler.
+
+## Failing module and results
+
 Source: [amd_u16_push_pointer.slang](amd_u16_push_pointer.slang), compiled by `slangc -O1`. The `bad`
 module ([spirv/amd_u16_push_pointer.bad.spvasm](spirv/amd_u16_push_pointer.bad.spvasm)):
 

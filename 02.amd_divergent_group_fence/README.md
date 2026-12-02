@@ -11,6 +11,26 @@ both.
 .builds\default\amd_divergent_group_fence.exe --variant bad
 ```
 
+## Shader source and compile commands
+
+One source file, [amd_divergent_group_fence.hlsl](amd_divergent_group_fence.hlsl).
+`FENCE_SCOPE` picks the variant: `2` (Workgroup) for `bad`, `3` (Subgroup) for `good`.
+`uniform` uses the `bad` module and only changes which subgroups run the fenced rounds, through
+the input data.
+
+DXC 1.9.0.5399 and spirv-val from Vulkan SDK 1.4.357.0. Run from this folder:
+
+```
+dxc -spirv -fspv-target-env=vulkan1.3 -HV 202x -enable-16bit-types -T cs_6_6 -E cs_main -DFENCE_SCOPE=2 amd_divergent_group_fence.hlsl -Fo amd_divergent_group_fence.bad.spv
+dxc -spirv -fspv-target-env=vulkan1.3 -HV 202x -enable-16bit-types -T cs_6_6 -E cs_main -DFENCE_SCOPE=3 amd_divergent_group_fence.hlsl -Fo amd_divergent_group_fence.good.spv
+spirv-val --target-env vulkan1.3 --scalar-block-layout amd_divergent_group_fence.bad.spv
+```
+
+The output is byte-identical to the checked-in modules in [spirv/](spirv), so you can also use
+those without any shader compiler.
+
+## Failing module and results
+
 Source: [amd_divergent_group_fence.hlsl](amd_divergent_group_fence.hlsl), compiled by DXC. The
 `bad` module ([spirv/amd_divergent_group_fence.bad.spvasm](spirv/amd_divergent_group_fence.bad.spvasm)):
 

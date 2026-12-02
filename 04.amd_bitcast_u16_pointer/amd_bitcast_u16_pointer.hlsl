@@ -21,8 +21,12 @@ struct Push {
         return;
     }
 #if WIDTH == 16
+    // BAD (variant bad): 16-bit load through a pointer DXC makes with OpBitcast from the
+    // address; reads the wrong data on the RX 6800. The good variant is this same code, with
+    // the OpBitcast rewritten to OpConvertUToPtr after DXC (common/convert_u_to_ptr.cmake).
     uint value = (uint)vk::RawBufferLoad<uint16_t>(push.src + id.x * 2, 2);
 #else
+    // Variant u32: 32-bit load, same OpBitcast; reads right.
     uint value = vk::RawBufferLoad<uint>(push.src + id.x * 4, 4);
 #endif
     vk::RawBufferStore<uint>(push.dst + id.x * 4, value, 4);

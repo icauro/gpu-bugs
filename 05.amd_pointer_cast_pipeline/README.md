@@ -11,6 +11,24 @@ RX 6800, `vkCreateComputePipelines` crashes the process with an access violation
 .builds\default\amd_pointer_cast_pipeline.exe --variant bad
 ```
 
+## Shader source and compile commands
+
+One source file, [amd_pointer_cast_pipeline.slang](amd_pointer_cast_pipeline.slang), in Slang
+because DXC has no pointer-to-pointer cast. No define gives `bad`; `-DGOOD` gives `good`.
+
+slangc 2026.13.1 and spirv-val from Vulkan SDK 1.4.357.0. Run from this folder:
+
+```
+slangc amd_pointer_cast_pipeline.slang -target spirv -profile sm_6_6+spirv_1_6 -fvk-use-entrypoint-name -fvk-use-scalar-layout -g0 -O1 -o amd_pointer_cast_pipeline.bad.spv
+slangc amd_pointer_cast_pipeline.slang -target spirv -profile sm_6_6+spirv_1_6 -fvk-use-entrypoint-name -fvk-use-scalar-layout -g0 -O1 -DGOOD -o amd_pointer_cast_pipeline.good.spv
+spirv-val --target-env vulkan1.3 --scalar-block-layout amd_pointer_cast_pipeline.bad.spv
+```
+
+The output is byte-identical to the checked-in modules in [spirv/](spirv), so you can also use
+those without any shader compiler.
+
+## Failing module and results
+
 Source: [amd_pointer_cast_pipeline.slang](amd_pointer_cast_pipeline.slang), compiled by `slangc -O1`.
 The `bad` module ([spirv/amd_pointer_cast_pipeline.bad.spvasm](spirv/amd_pointer_cast_pipeline.bad.spvasm)):
 

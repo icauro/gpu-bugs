@@ -27,8 +27,11 @@ groupshared uint g_shared[256];
 
 void fence() {
 #if FENCE_SCOPE == 3
+    // GOOD (variant good): Subgroup-scope fence.
     spv_memory_barrier(3 /* Subgroup */, 0x8 | 0x100 /* AcquireRelease | WorkgroupMemory */);
 #else
+    // BAD (variants bad, uniform): Workgroup-scope fence. Reached by only some subgroups, it
+    // breaks the later GroupMemoryBarrierWithGroupSync() on the RX 6800.
     GroupMemoryBarrier(); // Workgroup scope, AcquireRelease | WorkgroupMemory
 #endif
 }

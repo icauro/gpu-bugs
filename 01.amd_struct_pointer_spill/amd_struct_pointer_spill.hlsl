@@ -34,9 +34,12 @@ struct Push {
         return;
     }
 #if BY_VALUE
+    // BAD (variants bad, bad_o3): copy the whole struct into a local and read the pointers back
+    // from it. With -Od this is the Function variable that gives wrong results on the RX 6800.
     Volume v = push.volume.Get();
 #define VOLUME v
 #else
+    // GOOD (variant good): read every member through the push constant pointer, no local.
 #define VOLUME push.volume.Get()
 #endif
     float3 at    = vk::RawBufferLoad<float4>(push.points + id.x * 16, 16).xyz;

@@ -22,8 +22,11 @@ void cs_main(uint3 gid: SV_DispatchThreadID)
     uint id = gid.x;
     uint s  = id % 64;
 #if defined(GOOD)
+    // GOOD (variant good): already a uint*, no cast.
     uint* words = push.weights;
 #else
+    // BAD (variant bad): uint16_t* cast to uint* (OpBitcast pointer to pointer);
+    // vkCreateComputePipelines crashes on the RX 6800.
     uint* words = (uint*)push.weights;
 #endif
     push.output[id] = float((words[s >> 1] >> ((s & 1) * 16)) & 0xffff);

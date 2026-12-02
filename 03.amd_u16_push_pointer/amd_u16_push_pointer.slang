@@ -24,10 +24,14 @@ void cs_main(uint3 gid: SV_DispatchThreadID)
     uint id = gid.x;
     uint s  = id % 64;
 #if defined(U64)
+    // GOOD (variant u64): same 16-bit load, pointer made from a uint64_t at the load.
     float w = float(*(uint16_t*)(push.weights + s * 2));
 #elif defined(U32)
+    // GOOD (variant u32): 32-bit load, then take the 16-bit half.
     float w = float((push.weights[s >> 1] >> ((s & 1) * 16)) & 0xffff);
 #else
+    // BAD (variant bad): 16-bit load through the uint16_t* from push constants; reads 0 on
+    // the RX 6800.
     float w = float(push.weights[s]);
 #endif
     push.output[id] = w;

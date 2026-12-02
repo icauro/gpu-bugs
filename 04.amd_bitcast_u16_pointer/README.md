@@ -8,6 +8,28 @@ through `vk::RawBufferLoad<uint16_t>`, which DXC compiles to that `OpBitcast`.
 .builds\default\amd_bitcast_u16_pointer.exe --variant bad
 ```
 
+## Shader source and compile commands
+
+One source file, [amd_bitcast_u16_pointer.hlsl](amd_bitcast_u16_pointer.hlsl). `WIDTH` picks
+the load width: `16` for `bad`, `32` for `u32`. `good` is the `bad` module with every
+integer-to-pointer `OpBitcast` rewritten to `OpConvertUToPtr` by
+[../common/convert_u_to_ptr.cmake](../common/convert_u_to_ptr.cmake), a regex over the
+`spirv-dis` text.
+
+DXC 1.9.0.5399 and spirv-val from Vulkan SDK 1.4.357.0. Run from this folder:
+
+```
+dxc -spirv -fspv-target-env=vulkan1.3 -HV 202x -enable-16bit-types -T cs_6_6 -E cs_main -DWIDTH=16 amd_bitcast_u16_pointer.hlsl -Fo amd_bitcast_u16_pointer.bad.spv
+dxc -spirv -fspv-target-env=vulkan1.3 -HV 202x -enable-16bit-types -T cs_6_6 -E cs_main -DWIDTH=32 amd_bitcast_u16_pointer.hlsl -Fo amd_bitcast_u16_pointer.u32.spv
+cmake -DIN=amd_bitcast_u16_pointer.bad.spv -DOUT=amd_bitcast_u16_pointer.good.spv -DSPIRV_DIS=spirv-dis -DSPIRV_AS=spirv-as -P ../common/convert_u_to_ptr.cmake
+spirv-val --target-env vulkan1.3 --scalar-block-layout amd_bitcast_u16_pointer.bad.spv
+```
+
+The output is byte-identical to the checked-in modules in [spirv/](spirv), so you can also use
+those without any shader compiler.
+
+## Failing module and results
+
 Source: [amd_bitcast_u16_pointer.hlsl](amd_bitcast_u16_pointer.hlsl), compiled by DXC. The `bad`
 module ([spirv/amd_bitcast_u16_pointer.bad.spvasm](spirv/amd_bitcast_u16_pointer.bad.spvasm)):
 
