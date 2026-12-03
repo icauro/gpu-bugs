@@ -25,8 +25,9 @@ generations and both operating systems.
 | [03.amd_u16_push_pointer](03.amd_u16_push_pointer#kernel-crashes-while-reducing) | while reducing 03, Windows crashed twice: bugchecks 0xD1 in amdkmdag.sys and 0x13A | not reproducible from this repo |
 | [04.amd_bitcast_u16_pointer](04.amd_bitcast_u16_pointer) | 16-bit load through a pointer made by `OpBitcast` from a 64-bit integer reads wrong data | `amd_bitcast_u16_pointer.exe --variant bad` |
 | [05.amd_pointer_cast_pipeline](05.amd_pointer_cast_pipeline) | `OpBitcast` of a `uint16_t` pointer from push constants to a `uint` pointer crashes `vkCreateComputePipelines` | `amd_pointer_cast_pipeline.exe --variant bad` |
+| [06.amd_spec_branch_invert](06.amd_spec_branch_invert) | Specialization-constant folding inverts a branch predicate on the fallthrough path after an early return: every value wrong | `amd_spec_branch_invert.exe --variant bad` |
 
-Each case README lists the result of every variant on each driver below. For 02, 03 and 04
+Each case README lists the result of every variant on each driver below. For 02, 03, 04 and 06
 it also shows the cause in the proprietary compiler's ISA (`--dump-isa`), with the dumps in the
 case's `isa/` folder. 05 crashes that compiler on both GPUs and 01 crashes it on the Vega 11,
 so those two have no ISA dumps.

@@ -1,0 +1,97 @@
+==== executable 0: ShaderProperties.cs (Executable handles following Vulkan stages:  VK_SHADER_STAGE_COMPUTE_BIT ), subgroup size 64
+numUsedVgprs: 4
+numUsedSgprs: 12
+ldsSizePerLocalWorkGroup: 65536
+ldsUsageSizeInBytes: 0
+scratchMemUsageInBytes: 0
+---- ISA.cs (Executable handles following Vulkan stages:  VK_SHADER_STAGE_COMPUTE_BIT )
+_amdgpu_cs_main:
+	s_version UC_VERSION_GFX10|UC_VERSION_W64_BIT ;  b0802004
+	s_inst_prefetch 0x3                     ;  bfa00003
+	v_lshl_add_u32 v0, s6, 6, v0            ;  d7460000 04010c06
+	v_mov_b32_e32 v1, 0                     ;  7e020280
+	v_lshlrev_b64 v[0:1], 2, v[0:1]         ;  d6ff0000 00020082
+	v_add_co_u32 v2, vcc_lo, s2, v0         ;  d70f6a02 00020002
+	v_add_co_ci_u32_e32 v3, vcc_lo, s3, v1, vcc_lo ;  50060203
+	global_load_dword v2, v[2:3], off       ;  dc308000 027d0002
+	s_waitcnt vmcnt(0)                      ;  bf8c3f70
+	v_cmp_eq_i32_e32 vcc_lo, 9, v2          ;  7d040489
+	v_cndmask_b32_e64 v3, 0, -1, vcc_lo     ;  d5010003 01a98280
+	v_cmp_ne_i32_e32 vcc_lo, 3, v2          ;  7d0a0483
+	v_cndmask_b32_e32 v2, -1, v3, vcc_lo    ;  020406c1
+	s_mov_b64 s[0:1], exec                  ;  be80047e
+	v_cmpx_eq_u32_e64 v2, 0                 ;  d4d2007e 00010102
+	s_cbranch_execz _L74                    ;  bf880007
+	v_add_co_u32 v0, vcc_lo, s4, v0         ;  d70f6a00 00020004
+	v_add_co_ci_u32_e32 v1, vcc_lo, s5, v1, vcc_lo ;  50020205
+	v_mov_b32_e32 v2, 0x4479c000            ;  7e0402ff 4479c000
+	global_store_dword v[0:1], v2, off      ;  dc708000 007d0200
+_L74:
+	s_endpgm                                ;  bf810000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+	s_code_end                              ;  bf9f0000
+
+---- ELF.cs (Executable handles following Vulkan stages:  VK_SHADER_STAGE_COMPUTE_BIT )
+<binary, 9753 bytes>

@@ -127,3 +127,10 @@ set(S 05.amd_pointer_cast_pipeline/amd_pointer_cast_pipeline.slang)
 repro_slang(amd_pointer_cast_pipeline amd_pointer_cast_pipeline.bad.spv  ${S} -O1)
 repro_slang(amd_pointer_cast_pipeline amd_pointer_cast_pipeline.good.spv ${S} -O1 -DGOOD)
 repro_case_shaders(amd_pointer_cast_pipeline)
+
+# 06: specialization-constant folding inverts `(kind == 3 || kind == 9)` to true after an early
+# return guarded by that same condition.
+repro_case(amd_spec_branch_invert 06.amd_spec_branch_invert)
+set(H 06.amd_spec_branch_invert/amd_spec_branch_invert.hlsl)
+repro_shader(amd_spec_branch_invert amd_spec_branch_invert.spv ${H} ${CS})
+repro_case_shaders(amd_spec_branch_invert)

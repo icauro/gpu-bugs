@@ -1,0 +1,102 @@
+; SPIR-V
+; Version: 1.6
+; Generator: Google spiregg; 0
+; Bound: 62
+; Schema: 0
+               OpCapability Shader
+               OpCapability Int64
+               OpCapability PhysicalStorageBufferAddresses
+               OpMemoryModel PhysicalStorageBuffer64 GLSL450
+               OpEntryPoint GLCompute %cs_main "cs_main" %gl_GlobalInvocationID %push
+               OpExecutionMode %cs_main LocalSize 64 1 1
+               OpSource HLSL 660
+               OpName %kSpec "kSpec"
+               OpName %type_PushConstant_Push "type.PushConstant.Push"
+               OpMemberName %type_PushConstant_Push 0 "input"
+               OpMemberName %type_PushConstant_Push 1 "output"
+               OpName %push "push"
+               OpName %cs_main "cs_main"
+               OpDecorate %kSpec SpecId 0
+               OpDecorate %gl_GlobalInvocationID BuiltIn GlobalInvocationId
+               OpMemberDecorate %type_PushConstant_Push 0 Offset 0
+               OpMemberDecorate %type_PushConstant_Push 1 Offset 8
+               OpDecorate %type_PushConstant_Push Block
+       %bool = OpTypeBool
+      %kSpec = OpSpecConstantFalse %bool
+        %int = OpTypeInt 32 1
+      %int_0 = OpConstant %int 0
+      %ulong = OpTypeInt 64 0
+    %ulong_4 = OpConstant %ulong 4
+      %false = OpConstantFalse %bool
+       %uint = OpTypeInt 32 0
+     %uint_3 = OpConstant %uint 3
+       %true = OpConstantTrue %bool
+     %uint_9 = OpConstant %uint 9
+      %int_1 = OpConstant %int 1
+      %float = OpTypeFloat 32
+  %float_999 = OpConstant %float 999
+   %float_42 = OpConstant %float 42
+%type_PushConstant_Push = OpTypeStruct %ulong %ulong
+%_ptr_PushConstant_type_PushConstant_Push = OpTypePointer PushConstant %type_PushConstant_Push
+     %v3uint = OpTypeVector %uint 3
+%_ptr_Input_v3uint = OpTypePointer Input %v3uint
+       %void = OpTypeVoid
+         %24 = OpTypeFunction %void
+%_ptr_PushConstant_ulong = OpTypePointer PushConstant %ulong
+%_ptr_PhysicalStorageBuffer_uint = OpTypePointer PhysicalStorageBuffer %uint
+%_ptr_PhysicalStorageBuffer_float = OpTypePointer PhysicalStorageBuffer %float
+       %push = OpVariable %_ptr_PushConstant_type_PushConstant_Push PushConstant
+%gl_GlobalInvocationID = OpVariable %_ptr_Input_v3uint Input
+     %uint_0 = OpConstant %uint 0
+%_ptr_Input_uint = OpTypePointer Input %uint
+    %cs_main = OpFunction %void None %24
+         %30 = OpLabel
+               OpSelectionMerge %31 None
+               OpSwitch %uint_0 %32
+         %32 = OpLabel
+         %33 = OpAccessChain %_ptr_PushConstant_ulong %push %int_0
+         %34 = OpLoad %ulong %33
+         %35 = OpAccessChain %_ptr_Input_uint %gl_GlobalInvocationID %int_0
+         %36 = OpLoad %uint %35
+         %37 = OpUConvert %ulong %36
+         %38 = OpIMul %ulong %37 %ulong_4
+         %39 = OpIAdd %ulong %34 %38
+         %40 = OpBitcast %_ptr_PhysicalStorageBuffer_uint %39
+         %41 = OpLoad %uint %40 Aligned 4
+               OpSelectionMerge %42 None
+               OpBranchConditional %kSpec %43 %42
+         %43 = OpLabel
+         %44 = OpINotEqual %bool %41 %uint_3
+               OpSelectionMerge %45 None
+               OpBranchConditional %44 %46 %45
+         %46 = OpLabel
+         %47 = OpIEqual %bool %41 %uint_9
+               OpBranch %45
+         %45 = OpLabel
+         %48 = OpPhi %bool %true %43 %47 %46
+               OpBranch %42
+         %42 = OpLabel
+         %49 = OpPhi %bool %false %32 %48 %45
+               OpSelectionMerge %50 None
+               OpBranchConditional %49 %51 %50
+         %51 = OpLabel
+               OpBranch %31
+         %50 = OpLabel
+         %52 = OpINotEqual %bool %41 %uint_3
+               OpSelectionMerge %53 None
+               OpBranchConditional %52 %54 %53
+         %54 = OpLabel
+         %55 = OpIEqual %bool %41 %uint_9
+               OpBranch %53
+         %53 = OpLabel
+         %56 = OpPhi %bool %true %50 %55 %54
+         %57 = OpAccessChain %_ptr_PushConstant_ulong %push %int_1
+         %58 = OpLoad %ulong %57
+         %59 = OpIAdd %ulong %58 %38
+         %60 = OpSelect %float %56 %float_999 %float_42
+         %61 = OpBitcast %_ptr_PhysicalStorageBuffer_float %59
+               OpStore %61 %60 Aligned 4
+               OpBranch %31
+         %31 = OpLabel
+               OpReturn
+               OpFunctionEnd
