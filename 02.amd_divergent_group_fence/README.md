@@ -18,7 +18,8 @@ One source file, [amd_divergent_group_fence.hlsl](amd_divergent_group_fence.hlsl
 `uniform` uses the `bad` module and only changes which subgroups run the fenced rounds, through
 the input data.
 
-DXC 1.9.0.5399 and spirv-val from Vulkan SDK 1.4.357.0. Run from this folder:
+Vulkan SDK 1.4.357.0 (DXC 1.9.0.5399) or 1.4.363.1 (DXC 1.9.0.5512); both give the same
+modules. Run from this folder:
 
 ```
 dxc -spirv -fspv-target-env=vulkan1.3 -HV 202x -enable-16bit-types -T cs_6_6 -E cs_main -DFENCE_SCOPE=2 amd_divergent_group_fence.hlsl -Fo amd_divergent_group_fence.bad.spv

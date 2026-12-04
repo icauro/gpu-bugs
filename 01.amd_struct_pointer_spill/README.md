@@ -16,7 +16,8 @@ One source file, [amd_struct_pointer_spill.hlsl](amd_struct_pointer_spill.hlsl).
 picks the variant: `1` copies the struct into a local (`bad`, `bad_o3`), `0` reads every member
 through the push constant pointer (`good`).
 
-DXC 1.9.0.5399 and spirv-val from Vulkan SDK 1.4.357.0. Run from this folder:
+Vulkan SDK 1.4.357.0 (DXC 1.9.0.5399) or 1.4.363.1 (DXC 1.9.0.5512); both give the same
+modules. Run from this folder:
 
 ```
 dxc -spirv -fspv-target-env=vulkan1.3 -HV 202x -enable-16bit-types -T cs_6_6 -E cs_main -Od -DBY_VALUE=1 amd_struct_pointer_spill.hlsl -Fo amd_struct_pointer_spill.bad.spv

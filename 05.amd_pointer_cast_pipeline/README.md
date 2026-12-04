@@ -16,7 +16,8 @@ RX 6800, `vkCreateComputePipelines` crashes the process with an access violation
 One source file, [amd_pointer_cast_pipeline.slang](amd_pointer_cast_pipeline.slang), in Slang
 because DXC has no pointer-to-pointer cast. No define gives `bad`; `-DGOOD` gives `good`.
 
-slangc 2026.13.1 and spirv-val from Vulkan SDK 1.4.357.0. Run from this folder:
+Vulkan SDK 1.4.357.0 (slangc 2026.13.1) or 1.4.363.1 (slangc 2026.17); both give the same
+modules. Run from this folder:
 
 ```
 slangc amd_pointer_cast_pipeline.slang -target spirv -profile sm_6_6+spirv_1_6 -fvk-use-entrypoint-name -fvk-use-scalar-layout -g0 -O1 -o amd_pointer_cast_pipeline.bad.spv

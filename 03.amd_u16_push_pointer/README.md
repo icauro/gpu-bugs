@@ -14,7 +14,8 @@ stored values. `spirv-val` and the validation layer are clean.
 One source file, [amd_u16_push_pointer.slang](amd_u16_push_pointer.slang), in Slang because DXC
 has no pointer types. No define gives `bad`; `-DU64` and `-DU32` give the other two variants.
 
-slangc 2026.13.1 and spirv-val from Vulkan SDK 1.4.357.0. Run from this folder:
+Vulkan SDK 1.4.357.0 (slangc 2026.13.1) or 1.4.363.1 (slangc 2026.17); both give the same
+modules. Run from this folder:
 
 ```
 slangc amd_u16_push_pointer.slang -target spirv -profile sm_6_6+spirv_1_6 -fvk-use-entrypoint-name -fvk-use-scalar-layout -g0 -O1 -o amd_u16_push_pointer.bad.spv

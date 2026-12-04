@@ -16,7 +16,8 @@ integer-to-pointer `OpBitcast` rewritten to `OpConvertUToPtr` by
 [../common/convert_u_to_ptr.cmake](../common/convert_u_to_ptr.cmake), a regex over the
 `spirv-dis` text.
 
-DXC 1.9.0.5399 and spirv-val from Vulkan SDK 1.4.357.0. Run from this folder:
+Vulkan SDK 1.4.357.0 (DXC 1.9.0.5399) or 1.4.363.1 (DXC 1.9.0.5512); both give the same
+modules. Run from this folder:
 
 ```
 dxc -spirv -fspv-target-env=vulkan1.3 -HV 202x -enable-16bit-types -T cs_6_6 -E cs_main -DWIDTH=16 amd_bitcast_u16_pointer.hlsl -Fo amd_bitcast_u16_pointer.bad.spv
