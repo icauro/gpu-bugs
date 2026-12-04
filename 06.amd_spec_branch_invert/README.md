@@ -19,7 +19,8 @@ Both variants use the same 1,480-byte SPIR-V module ([spirv/](spirv)) and differ
 
 ## Compile
 
-DXC and `spirv-val` from Vulkan SDK 1.4.357.0 (reproduces at `-O3`, `-O1`, and `-Od`):
+Vulkan SDK 1.4.357.0 (DXC 1.9.0.5399) or 1.4.363.1 (DXC 1.9.0.5512); both give the same
+module, and it reproduces at `-O3`, `-O1`, and `-Od`:
 
 ```
 dxc -spirv -fspv-target-env=vulkan1.3 -HV 202x -enable-16bit-types -T cs_6_6 -E cs_main amd_spec_branch_invert.hlsl -Fo amd_spec_branch_invert.spv
